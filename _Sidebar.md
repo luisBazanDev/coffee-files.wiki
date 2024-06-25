@@ -1,1 +1,0 @@
-Librería desarrollada por TheCupsOfCoffee
