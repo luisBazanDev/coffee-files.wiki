@@ -1,20 +1,20 @@
 # Preguntas frecuentes
 
-## ¿Cual es la finalidad de un driver?
+- ## ¿Cual es la finalidad de un driver?
 
-La finalidad del driver es actuar de intermediario entre el formato utilizado en su archivo `.sav` y las aplicaciones que utilizen la librería.
+  La finalidad del driver es actuar de intermediario entre el formato utilizado en su archivo `.sav` y las aplicaciones que utilizen la librería.
 
-## ¿Cómo la librería sabe que driver usar?
+- ## ¿Cómo la librería sabe que driver usar?
 
-Todos los archivos `.sav` compatibles deben tener una cabecera(Header) de 16 bytes codificados en ASCII los cuales sirven de identificador del formato utilizado para en el archivo.
+  Todos los archivos `.sav` compatibles deben tener una cabecera(Header) de 16 bytes codificados en ASCII los cuales sirven de identificador del formato utilizado para en el archivo.
 
-## ¿Qué hace un driver?
+- ## ¿Qué hace un driver?
 
-Cuando una aplicación llame a la librería, está leerá la cabecera(Header) del archivo solicitado y identificará que driver debe utilizar y le enviará unicamente el contenido relevante del archivo (El resto del contenido, menos la cabecera) para que este pueda decodificarlo en las clases de las librerías y entregar un arreglo de discos estandarizados para su lectura desde otra aplicación. De esta manera se garantiza que los diversos formatos compatibles con este sistema sean compatibles entre si.
+  Cuando una aplicación llame a la librería, está leerá la cabecera(Header) del archivo solicitado y identificará que driver debe utilizar y le enviará unicamente el contenido relevante del archivo (El resto del contenido, menos la cabecera) para que este pueda decodificarlo en las clases de las librerías y entregar un arreglo de discos estandarizados para su lectura desde otra aplicación. De esta manera se garantiza que los diversos formatos compatibles con este sistema sean compatibles entre si.
 
-## ¿Qué pasa si tengo algún dato o metadata extra no considerado en las interfaces usadas?
+- ## ¿Qué pasa si tengo algún dato o metadata extra no considerado en las interfaces usadas?
 
-Para estos casos cada interfaz tiene un campo de Metadata, el cual es un objeto de tipo `Map<String, String>` donde se puede agregar la información adicional que contempla el formato adaptado.
+  Para estos casos cada interfaz tiene un campo de Metadata, el cual es un objeto de tipo `Map<String, String>` donde se puede agregar la información adicional que contempla el formato adaptado.
 
 # ¿Como hago mi driver?
 
