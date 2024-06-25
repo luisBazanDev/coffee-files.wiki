@@ -6,5 +6,6 @@ Bienvenido a la wiki de Coffee Files. Acá te explicaremos el proceso interno de
 
 ## Revisa las páginas de la wiki.
 
+- [Como funciona](https://github.com/luisBazanDev/coffee-files/wiki/Como-funciona)
 - [Haciendo mi driver](https://github.com/luisBazanDev/coffee-files/wiki/Haciendo-mi-driver)
 - [Uso de la librería](https://github.com/luisBazanDev/coffee-files/wiki/Uso-de-la-librer%C3%ADa)
