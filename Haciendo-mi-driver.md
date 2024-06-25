@@ -12,6 +12,10 @@ Todos los archivos `.sav` compatibles deben tener una cabecera(Header) de 16 byt
 
 Cuando una aplicación llame a la librería, está leerá la cabecera(Header) del archivo solicitado y identificará que driver debe utilizar y le enviará unicamente el contenido relevante del archivo (El resto del contenido, menos la cabecera) para que este pueda decodificarlo en las clases de las librerías y entregar un arreglo de discos estandarizados para su lectura desde otra aplicación. De esta manera se garantiza que los diversos formatos compatibles con este sistema sean compatibles entre si.
 
+## ¿Qué pasa si tengo algún dato o metadata extra no considerado en las interfaces usadas?
+
+Para estos casos cada interfaz tiene un campo de Metadata, el cual es un objeto de tipo `Map<String, String>` donde se puede agregar la información adicional que contempla el formato adaptado.
+
 # ¿Como hago mi driver?
 
 Para hacer tu driver debes aportar tu código al proyecto, esto significa que debes hacer un aporte al open source, a continuación verás una guía resumida de como hacer esto.
@@ -26,4 +30,34 @@ Hacer un fork básicamente hacer un duplicado del repositorio a tu cuenta de git
 Deberás clonar el repositorio creado a tu computadora para poder hacer las ediciones correspondientes al código fuente. A continuación te dejamos un tutorial sencillo de como hacerlo.
 [Tutorial de como hacer el clon de tu proyecto](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo#cloning-your-forked-repository)
 
-## 3. ...
+## 3. Crear el driver
+
+Deberás crear una clase dentro del paquete `xyz.cupscoffee.files.driver.teams`
+Consideraciones (Importante):
+- Cada formato de archivo compatible debe contar con una cabecera.
+- El nombre de la cabecera debe de ser de como máximo 16 caracteres.
+- El nombre driver(Clase) debe nombrarse en `CarmelCase` y siguiendo la siguiente estructura: "NombreCabecera" + "Driver"
+- El driver debe implementar la interfaz `SavDriver`
+- No se deben crear otras clases adicionales al driver. **Nota:** En caso lo necesite puede usar clases anidadas.
+
+## 4. Implementación del driver
+
+En el método readSavFile() debe devolver una instancia de `SavFile`.
+
+La implementación de este método es propia, acá es donde el driver deberá leer el contenido del archivo y construir el sistema de archivos básico. Debes usar las clases `BasicFile`, `BasicFolder`, `BasicDisk` y `BasicSavFile` para ser instanciadas y posterior mente devueltas por el método. **Nota:** Cada una de estas clases puede recibir metadata extra en forma de un Map<String, String> la puedes usar en caso requieras guardar metadatos extra de cada uno de las instancias de tu sistema de archivos.
+
+Consideraciones:
+- Usar nomenclatura en ingles. Nombres de variables, métodos, etc.
+- En caso que necesite lanzar una excepción deberá usar `InvalidFormatFileException`
+
+## 5. Probar la solución
+
+Deberá probar que su solución funciona antes de enviar sus cambios a su librería. Para esto existen test en la librería donde usted debe agregar un archivo de prueba en su formato dentro del directorio `/src/..` en el proyecto y ejecutar los test del proyecto desde `...`. Una vez todos los test den luz verde podrá seguir con el paso 6.
+
+## 6. Aplicar los cambios en la librería
+
+Una vez tenga realizados todos sus cambios en el driver. Deberá aplicar los cambios en la librería. **Nota:** Recuerde guardar sus cambios en su repositorío fork de la librería, estos cambios no afectarán al código principal de la librería aún.
+
+Para aplicar los cambios deberá realizar abrir una [PR](https://github.com/luisBazanDev/coffee-files/pulls) para aplicar los cambios desde su fork a la rama principal de la librería.
+
+Ahora a esperar la aprobación por parte de los dueños del repositorio y estar atentos a cualquier comentario sobre su petición o pequeñas correciones.
