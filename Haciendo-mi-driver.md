@@ -36,7 +36,7 @@ Deberás crear una clase dentro del paquete `xyz.cupscoffee.files.driver.teams`
 Consideraciones (Importante):
 - Cada formato de archivo compatible debe contar con una cabecera.
 - El nombre de la cabecera debe de ser de como máximo 16 caracteres.
-- El nombre driver(Clase) debe nombrarse en `CarmelCase` y siguiendo la siguiente estructura: "NombreCabecera" + "Driver"
+- El nombre driver(Clase) debe nombrarse en `PascalCase` y siguiendo la siguiente estructura: "NombreCabecera" + "Driver"
 - El driver debe implementar la interfaz `SavDriver`
 - No se deben crear otras clases adicionales al driver. **Nota:** En caso lo necesite puede usar clases anidadas.
 
