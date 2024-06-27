@@ -32,7 +32,7 @@ Deberás clonar el repositorio creado a tu computadora para poder hacer las edic
 
 ## 3. Crear el driver
 
-Deberás crear una clase dentro del paquete `xyz.cupscoffee.files.driver.teams`
+Deberás crear una clase dentro del paquete `xyz.cupscoffee.files.api.driver.teams`
 Consideraciones (Importante):
 - Cada formato de archivo compatible debe contar con una cabecera.
 - El nombre de la cabecera debe de ser de como máximo 16 caracteres.
