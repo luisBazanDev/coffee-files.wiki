@@ -5,7 +5,7 @@
     <a href="https://github.com/luisBazanDev/coffee-files/wiki/Haciendo-mi-driver">Haciendo mi driver</a>
     <span> | </span>
     <a href="https://github.com/luisBazanDev/coffee-files/wiki/Uso-de-la-librer%C3%ADa">Uso de la librería</a>
-    <span> | </span>
   </div>
+  <br>
   <div align="center">Librería desarrollada por TheCupsOfCoffee</div>
 </p>
