@@ -44,7 +44,7 @@ Consideraciones (Importante):
 
 En el método readSavFile() debe devolver una instancia de `SavFile`.
 
-La implementación de este método es propia, acá es donde el driver deberá leer el contenido del archivo y construir el sistema de archivos básico. Debes usar las clases `BasicFile`, `BasicFolder`, `BasicDisk` y `BasicSavFile` para ser instanciadas y posterior mente devueltas por el método. **Nota:** Cada una de estas clases puede recibir metadata extra en forma de un Map<String, String> la puedes usar en caso requieras guardar metadatos extra de cada uno de las instancias de tu sistema de archivos.
+La implementación de este método es propia, acá es donde el driver deberá leer el contenido del archivo y construir el sistema de archivos básico. Debes usar las clases `SimpleFile`, `SimpleFolder`, `SimpleDisk` y `SimpleSavStructure` para ser instanciadas y posterior mente devueltas por el método. **Nota:** Cada una de estas clases puede recibir metadata extra en forma de un Map<String, String> la puedes usar en caso requieras guardar metadatos extra de cada uno de las instancias de tu sistema de archivos.
 
 Consideraciones:
 - Usar nomenclatura en ingles. Nombres de variables, métodos, etc.
