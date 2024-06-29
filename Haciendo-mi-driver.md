@@ -52,7 +52,23 @@ Consideraciones:
 
 ## 5. Probar la solución
 
-Deberá probar que su solución funciona antes de enviar sus cambios a su librería. Para esto existen test en la librería donde usted debe agregar un archivo de prueba en su formato dentro del directorio `/src/..` en el proyecto y ejecutar los test del proyecto desde `...`. Una vez todos los test den luz verde podrá seguir con el paso 6.
+1. Deberá probar que su solución funciona antes de enviar sus cambios a su librería. Para esto existen test en la librería donde usted debe agregar un archivo de prueba en su formato dentro del directorio `src/test/resources` en el proyecto
+
+2. Deberás agregar un test en la clase `src/test/java/xyz/cupscoffee/files/api/SavReaderTest.java`, de la siguiente forma:
+
+```java
+@Test
+void testMyProjectDriver() {
+  SavStructure actualSavFileStructure = getSavStructure("myproject.sav");
+
+  SavStructure expectedSavFileStructure = DataSupplier.getSavStructure("CupsOfCoffee");
+  testSavStructure(expectedSavFileStructure, actualSavFileStructure);
+}
+```
+
+  **Nota:** Su driver deberá devolver la misma estructura de archivos que el Driver de prueba. Si tiene dudas, puede consultar la estructura inicial en [DataSupplier class](https://github.com/luisBazanDev/coffee-files/blob/development/src/test/java/xyz/cupscoffee/files/api/DataSupplier.java)
+
+3. Una vez todos los test den luz verde podrá seguir con el paso 6.
 
 ## 6. Aplicar los cambios en la librería
 
