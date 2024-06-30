@@ -61,7 +61,7 @@ Consideraciones:
 void testMyProjectDriver() {
   SavStructure actualSavFileStructure = getSavStructure("myproject.sav");
 
-  SavStructure expectedSavFileStructure = DataSupplier.getSavStructure("CupsOfCoffee");
+  SavStructure expectedSavFileStructure = DataSupplier.getSavStructure("CupsOfCoffee"); // You cannot change this line
   testSavStructure(expectedSavFileStructure, actualSavFileStructure);
 }
 ```
